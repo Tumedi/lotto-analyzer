@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotto Analyzer</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --acc:#38bdf8; --text:#e2e8f0; --gold:#facc15; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:16px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; border-bottom:1px solid #334155; }
+  h1 { font-size:20px; margin:0; }
+  main { max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .card { background:var(--card); border-radius:10px; padding:16px; }
+  h2 { margin:0 0 10px; font-size:16px; }
+  button, select, input, textarea { font:inherit; border-radius:6px; border:1px solid #475569; background:#0f172a; color:var(--text); padding:6px 10px; }
+  button { background:var(--acc); color:#0f172a; border:0; cursor:pointer; font-weight:600; }
+  button.sec { background:#334155; color:var(--text); }
+  button:disabled { opacity:.5; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .ball { display:inline-flex; width:36px; height:36px; border-radius:50%; background:#e2e8f0; color:#0f172a; align-items:center; justify-content:center; font-weight:700; margin:2px; }
+  .ball.b { background:var(--gold); }
+  .combo { padding:8px 0; border-bottom:1px solid #334155; }
+  .small { color:var(--muted); font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td, th { text-align:left; padding:4px 8px; border-bottom:1px solid #334155; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .bar { background:var(--acc); height:10px; border-radius:3px; }
+  .msg { color:var(--gold); }
+  input.n { width:56px; }
+  textarea { width:100%; min-height:90px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lotto Analyzer</h1>
+  <select id="game"></select>
+  <button id="sync">Sync history online</button>
+  <span id="status" class="small"></span>
+</header>
+<main>
+  <div class="card small">
+    Every draw is independent and random. History analysis describes the past; it cannot predict future results and does not improve your odds.
+  </div>
+
+  <div class="card">
+    <h2>Generate combinations</h2>
+    <div class="row">
+      <label>Count <input id="count" type="number" min="1" max="50" value="5" style="width:70px"></label>
+      <label>Strategy
+        <select id="strategy">
+          <option value="random">Pure random</option>
+          <option value="balanced">Balanced (matches typical history patterns)</option>
+          <option value="hot">Weighted to frequent numbers</option>
+          <option value="cold">Weighted to overdue numbers</option>
+        </select>
+      </label>
+      <button id="gen">Generate</button>
+    </div>
+    <div id="genOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>Check your numbers against history</h2>
+    <div class="row"><span id="checkInputs"></span><button id="check">Check</button></div>
+    <div id="checkOut"></div>
+  </div>
+
+  <div id="stats" class="grid2"></div>
+
+  <div class="card">
+    <h2>Import history</h2>
+    <div class="small">One draw per line: date, main numbers, then bonus ball. Example: <code>2025-11-29, 4 12 19 33 41 50, 7</code>. Accepts YYYY-MM-DD, DD/MM/YYYY or "29 November 2025".</div>
+    <textarea id="importText"></textarea>
+    <button id="import" class="sec">Import</button>
+  </div>
+
+  <div class="card"><h2>Recent draws</h2><div id="recent"></div></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

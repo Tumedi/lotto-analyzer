@@ -1,0 +1,8 @@
+{
+  "name": "lotto-analyzer",
+  "version": "1.0.0",
+  "description": "Random number generator and history analyzer for SA National Lotto and Mega Millions",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
