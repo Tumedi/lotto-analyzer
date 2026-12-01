@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const games = require('./games');
 
-const DIR = path.join(__dirname, '..', 'data');
+const DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 
 function file(gameId) {
   return path.join(DIR, `${gameId}.json`);

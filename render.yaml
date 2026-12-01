@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: lotto-analyzer
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/games
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/lotto-data
